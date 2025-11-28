@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>19 Months Anniversary Letter</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body {
+  background:#4b3621; 
+  font-family:'Great Vibes', cursive;
+  margin:0; padding:0;
+  min-height:100vh;
+  /* allow scrolling */
+}
+
+/* Candlelight glow behind the letter */
+body::before {
+  content:'';
+  position:fixed;
+  top:50%; left:50%;
+  width:800px; height:800px;
+  transform:translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255,200,120,0.2), transparent 70%);
+  pointer-events:none;
+  z-index:0;
+}
+
+/* Paper */
+.paper {
+  background:#f1e1c9;
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(0,0,0,0.02),
+    rgba(0,0,0,0.02) 1px,
+    transparent 1px,
+    transparent 4px
+  ); /* subtle paper texture */
+  max-width:720px; width:90%; margin:50px auto;
+  padding:50px;
+  border-radius:12px; box-shadow:0 0 50px rgba(0,0,0,.6);
+  border:2px solid #d2b48c;
+  clip-path: polygon(2% 2%, 98% 0%, 100% 5%, 98% 98%, 95% 100%, 5% 100%, 0% 95%, 0% 5%);
+  position:relative;
+  z-index:1;
+}
+
+/* Tear */
+.tear-cover {
+  position:absolute; top:0; left:0; width:100%; height:100%;
+  background:linear-gradient(#f2dfc1,#e6cfa1);
+  clip-path: polygon(0 0,100% 0,100% 60%,50% 65%,0 60%);
+  display:flex; justify-content:center; align-items:center;
+  font-size:1.5rem; cursor:pointer; color:#5b3a29; font-weight:bold;
+  z-index:9; transition: transform 1s ease, opacity 1s ease;
+}
+.paper.torn .tear-cover { transform:translateY(-100%); opacity:0; pointer-events:none; }
+
+/* Content */
+.content h1{ text-align:center; color:#5b3a29; letter-spacing:2px; }
+.content p{ font-size:20px; line-height:2; color:#4b3621; }
+.signature{ text-align:right; margin-top:30px; font-size:24px; font-style:italic; color:#4b3621; }
+
+/* Buttons */
+#envelope,#gift{ font-size:4rem; cursor:pointer; display:block; margin:20px auto; transition:transform .3s; }
+#envelope:hover,#gift:hover{transform:scale(1.2);}
+#gift{display:none;}
+.note{ text-align:center; font-size:14px; opacity:.7; color:#5b3a29; }
+
+/* Kisses */
+.kiss{ position:fixed; bottom:20px; font-size:28px; animation:floatUp 4s linear forwards;}
+@keyframes floatUp { from{transform:translateY(0) scale(1);opacity:1;} to{transform:translateY(-600px) scale(1.6);opacity:0;} }
+</style>
+</head>
+
+<body>
+
+<div class="paper" id="paper">
+
+<div class="tear-cover" onclick="tearPaper()">✂ Tear Open</div>
+
+<div class="content">
+<h1>Happy 19 Months, My Love!</h1>
+
+<p>My Dearest Lovelove,</p>
+
+<p>
+Today marks 19 months of us being together, and I still feel the same excitement and joy as I did on our very first day. Every moment with you is a treasure, every laugh we share is a memory I hold close to my heart, and every challenge we overcome together makes our bond stronger.
+</p>
+
+<p>
+Through busy days, tiring nights, and little misunderstandings, you have been my anchor, my comfort, and my endless source of happiness. You make ordinary days extraordinary just by being you, and I am so grateful to have you in my life.
+</p>
+
+<p>
+I love the way you smile, the way you care for those around you, and the way your presence brightens every room. I promise to always support you, to always cheer for your dreams, and to always hold your hand no matter what life throws at us.
+</p>
+
+<p>
+On this special day, I just want to remind you how much you mean to me. Nineteen months may seem like a number, but the love and memories we have created are timeless. I look forward to countless more months, years, and a lifetime of happiness with you.
+</p>
+
+<p>
+Thank you for being my partner, my confidant, and my best friend. I love you more than words could ever express.
+</p>
+
+<div class="signature">Love, Agatha 🤍</div>
+
+<div id="envelope" onclick="openGift()">💌</div>
+<div class="note">Open your surprise</div>
+<div id="gift" onclick="sendKisses()">🎁</div>
+<div class="note" id="giftText" style="display:none;">Tap the gift</div>
+</div>
+</div>
+
+<script>
+function tearPaper(){ document.getElementById("paper").classList.add("torn"); }
+function openGift(){
+  document.getElementById("gift").style.display="block";
+  document.getElementById("giftText").style.display="block";
+}
+function sendKisses(){
+  for(let i=0;i<25;i++){
+    let k=document.createElement("div"); k.className="kiss"; k.innerHTML="😘";
+    k.style.left=Math.random()*window.innerWidth+"px";
+    document.body.appendChild(k);
+    setTimeout(()=>k.remove(),4000);
+  }
+}
+</script>
+
+</body>
+</html>
